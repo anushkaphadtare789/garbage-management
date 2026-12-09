@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>♻ Clean Koregaon Bhima</h2>
+        <a href="home.html">Home</a>
+    </nav>
+
+    <div class="register-container">
+
+        <div class="register-info">
+            <h1>Join Us for a Cleaner Tomorrow!</h1>
+            <p>
+                Be a part of our mission to make Koregaon Bhima
+                cleaner and greener. Register today and help us
+                build a better environment.
+            </p>
+        </div>
+
+        <div class="register-box">
+
+            <h2>Create Account</h2>
+            <p>Register as a citizen</p>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile"
+                    placeholder="Enter mobile number"
+                    pattern="[0-9]{10}" required>
+
+                <label>Village / Area</label>
+                <select id="village" required>
+                    <option value="">Select your area</option>
+                    <option value="Koregaon Bhima">Koregaon Bhima</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Create password" required>
+
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm password" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+           
+            <p class="login-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+    <script src="register.js"></script>
+
+</body>
+</html>

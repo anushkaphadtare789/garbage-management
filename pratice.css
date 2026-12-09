@@ -1,0 +1,78 @@
+.navbar{
+    background-color: orange;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:15px;
+}
+.listofnav{
+    display:flex;
+    gap:40px;
+
+}
+.listofnav li{
+    text-decoration:none;
+}
+
+.listofnav a{
+    text-decoration:none;    
+    color:white;
+}
+
+
+.main{
+    height: 100vh;
+    display:flex;
+    background-color:pink;
+
+    
+
+}
+.first{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    width:100%;
+    background-color:lightblue;
+}
+.secound{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+    justify-content: center;
+    align-items: center;
+    width:100%;
+    background-color:lightgreen;
+}
+.secound form{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+}
+
+.form input{
+    border-radius:5px;
+    border:1px solid #ccc;
+    width:500px;
+    padding:10px;
+}
+.form h1{
+    color:green;
+    text-align:center;
+}
+
+.form button:hover{
+    background-color:green;
+    color:white;
+}
+
+@media (max-width: 768px){
+    .main{
+        display:flex;
+        flex-direction:row;
+    }
+    .secound form{
+        width:100%;
+        padding:20px;
+    }
+}
