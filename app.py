@@ -2,7 +2,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import mysql.connector
-from werkzeug.security import generate_password_hash
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
@@ -53,7 +52,37 @@ def create_table():
 
 
 # --------------------------------
-# 3. Citizen Registration API
+# 3. Create Garbage Reports Table
+# --------------------------------
+
+def create_reports_table():
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS reports (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            citizen_id INT NOT NULL,
+            image_path VARCHAR(255) NOT NULL,
+            location VARCHAR(255) NOT NULL,
+            description TEXT NOT NULL,
+            status VARCHAR(50) DEFAULT 'Pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY (citizen_id) REFERENCES citizens(id)
+        )
+    """)
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    print("Reports table is ready!")
+
+
+# --------------------------------
+# 4. Citizen Registration API
 # --------------------------------
 
 @app.route("/register", methods=["POST"])
@@ -71,15 +100,12 @@ def register():
     password = data.get("password")
     confirm_password = data.get("confirmPassword")
 
-    # Check empty fields
     if not all([name, email, mobile, village, password, confirm_password]):
         return jsonify({"message": "Please fill all fields!"}), 400
 
-    # Check password
     if password != confirm_password:
         return jsonify({"message": "Passwords do not match!"}), 400
 
-    # Hash password
     hashed_password = generate_password_hash(password)
 
     conn = None
@@ -125,7 +151,10 @@ def register():
             conn.close()
 
 
-#login page logic
+# --------------------------------
+# 5. Citizen Login API
+# --------------------------------
+
 @app.route("/login", methods=["POST"])
 def login():
 
@@ -144,10 +173,10 @@ def login():
     cursor = None
 
     try:
+
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
 
-        # Find citizen using email
         cursor.execute(
             "SELECT id, name, email, password FROM citizens WHERE email = %s",
             (email,)
@@ -155,20 +184,22 @@ def login():
 
         citizen = cursor.fetchone()
 
-        # Check whether email exists and password matches
         if citizen and check_password_hash(citizen["password"], password):
 
             return jsonify({
                 "message": "Login successful!",
+                "id": citizen["id"],
                 "name": citizen["name"]
             }), 200
 
         else:
+
             return jsonify({
                 "message": "Invalid email or password!"
             }), 401
 
     except mysql.connector.Error as error:
+
         print("MySQL Error:", error)
 
         return jsonify({
@@ -176,6 +207,7 @@ def login():
         }), 500
 
     finally:
+
         if cursor:
             cursor.close()
 
@@ -184,11 +216,12 @@ def login():
 
 
 # --------------------------------
-# 4. Run Application
+# 6. Run Application
 # --------------------------------
 
 if __name__ == "__main__":
 
     create_table()
+    create_reports_table()
 
     app.run(debug=True, port=5000, use_reloader=False)
