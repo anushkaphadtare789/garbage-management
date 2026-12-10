@@ -1,0 +1,224 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7faf7;
+}
+
+/* Navbar */
+header {
+    width: 100%;
+    padding: 18px 8%;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo h2 {
+    color: #287d45;
+}
+
+.user_info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user_info span {
+    color: #333;
+    font-weight: 600;
+}
+
+.user_info button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: #287d45;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* Welcome Section */
+.welcome_section {
+    width: 84%;
+    margin: 40px auto 25px;
+}
+
+.welcome_section h1 {
+    font-size: 30px;
+    color: #263b2c;
+    margin-bottom: 10px;
+}
+
+.welcome_section p {
+    font-size: 16px;
+    color: #777;
+}
+
+
+/* Report Garbage Section */
+.report_section {
+    width: 84%;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #eaf5ec;
+    border-radius: 12px;
+}
+
+.report_section h2 {
+    color: #287d45;
+    margin-bottom: 12px;
+}
+
+.report_section p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.report_section button {
+    padding: 12px 22px;
+    background-color: #287d45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.report_section button:hover {
+    background-color: #1e6035;
+}
+
+
+/* My Reports Section */
+.summary_section {
+    width: 84%;
+    margin: 35px auto;
+}
+
+.summary_section h2 {
+    color: #263b2c;
+    margin-bottom: 20px;
+}
+
+.summary_cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    flex: 1;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+    font-size: 28px;
+    color: #287d45;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* Recent Reports Section */
+.recent_section {
+    width: 84%;
+    margin: 35px auto;
+}
+
+.recent_section h2 {
+    color: #263b2c;
+    margin-bottom: 20px;
+}
+
+.report_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    background-color: white;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.report_item p {
+    color: #444;
+}
+
+.report_item span {
+    color: #287d45;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* Footer */
+footer {
+    width: 100%;
+    padding: 20px;
+    margin-top: 50px;
+    background-color: white;
+    text-align: center;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+footer p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .user_info {
+        gap: 10px;
+    }
+
+    .welcome_section,
+    .report_section,
+    .summary_section,
+    .recent_section {
+        width: 90%;
+    }
+
+    .summary_cards {
+        flex-direction: column;
+    }
+
+    .report_section {
+        padding: 20px;
+    }
+
+    .welcome_section h1 {
+        font-size: 24px;
+    }
+
+    .report_item {
+        gap: 10px;
+    }
+}

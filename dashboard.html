@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css"> 
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">
+            <h2>Clean Village</h2>
+        </div>
+
+        <div class="user_info">
+            <span>Citizen</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main>
+
+        <!-- Welcome Section -->
+        <section class="welcome_section">
+            <h1 id="citizenName">Welcome!</h1>
+            <p>Let's keep Koregaon Bhima clean.</p>
+        </section>
+
+
+        <!-- Report Garbage Section -->
+        <section class="report_section">
+            <h2>Report Garbage</h2>
+            <p>Found garbage in your area? Let us know.</p>
+            <button>+ Submit a Report</button>
+        </section>
+
+
+        <!-- Reports Summary -->
+        <section class="summary_section">
+            <h2>My Reports</h2>
+
+            <div class="summary_cards">
+
+                <div class="card">
+                    <h3>02</h3>
+                    <p>Total Reports</p>
+                </div>
+
+                <div class="card">
+                    <h3>01</h3>
+                    <p>Pending</p>
+                </div>
+
+                <div class="card">
+                    <h3>01</h3>
+                    <p>Resolved</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Recent Reports -->
+        <section class="recent_section">
+            <h2>Recent Reports</h2>
+
+            <div class="report_item">
+                <p>Garbage near main road</p>
+                <span>Pending</span>
+            </div>
+
+            <div class="report_item">
+                <p>Garbage near market</p>
+                <span>Resolved</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>Clean Village | Koregaon Bhima</p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -23,17 +23,28 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         let result = await response.json();
 
         if (response.ok) {
+
             alert(result.message);
-            
-            // Later, we will redirect to citizen dashboard
+            console.log(result);
+
+            // Store citizen information
+            localStorage.setItem("citizenName", result.name);
+
+            // Redirect to dashboard
+            window.location.href = "dashboard.html";
+
         } 
         else {
+
             alert(result.message);
+
         }
 
     } catch (error) {
+
         console.log(error);
         alert("Unable to connect to server!");
+
     }
 
 });
