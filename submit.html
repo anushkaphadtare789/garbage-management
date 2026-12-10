@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Garbage Report</title>
+
+    <link rel="stylesheet" href="submit.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <h2>Clean Village</h2>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+
+    <!-- Main Container -->
+    <main>
+
+        <section class="form_section">
+
+            <h1>Report Garbage</h1>
+
+            <p>Help us keep Koregaon Bhima clean.</p>
+
+
+            <!-- Report Form -->
+            <form id="reportForm">
+                
+                <!-- Image Upload -->
+                <div class="form_group">
+
+                    <label for="garbageImage">Upload Garbage Image</label>
+
+                    <input
+                        type="file"
+                        id="garbageImage"
+                        accept="image/*"
+                        required
+                    >
+
+                    <div class="image_preview">
+                        <img id="previewImage" src="" alt="Garbage Image Preview">
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Location -->
+                <div class="form_group">
+
+                    <label for="location">Garbage Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter garbage location"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="form_group">
+
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe the garbage problem..."
+                        rows="5"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit">Submit Report</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <script src="submit.js"></script>
+
+</body>
+
+</html>
