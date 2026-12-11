@@ -134,38 +134,6 @@ header {
 }
 
 
-/* Recent Reports Section */
-.recent_section {
-    width: 84%;
-    margin: 35px auto;
-}
-
-.recent_section h2 {
-    color: #263b2c;
-    margin-bottom: 20px;
-}
-
-.report_item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 20px;
-    background-color: white;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.report_item p {
-    color: #444;
-}
-
-.report_item span {
-    color: #287d45;
-    font-weight: bold;
-    font-size: 14px;
-}
-
 
 /* Footer */
 footer {

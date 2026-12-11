@@ -29,6 +29,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
             // Store citizen information
             localStorage.setItem("citizenName", result.name);
+            localStorage.setItem("citizen_id", result.id);
 
             // Redirect to dashboard
             window.location.href = "dashboard.html";

@@ -2,14 +2,30 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import mysql.connector
+import os
+import uuid
+
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
+
 
 app = Flask(__name__)
 CORS(app)
 
 
 # --------------------------------
-# 1. MySQL Database Configuration
+# 1. Image Upload Configuration
+# --------------------------------
+
+UPLOAD_FOLDER = "uploads"
+
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+
+# --------------------------------
+# 2. MySQL Database Configuration
 # --------------------------------
 
 def get_db_connection():
@@ -25,7 +41,7 @@ def get_db_connection():
 
 
 # --------------------------------
-# 2. Create Citizens Table
+# 3. Create Citizens Table
 # --------------------------------
 
 def create_table():
@@ -52,7 +68,7 @@ def create_table():
 
 
 # --------------------------------
-# 3. Create Garbage Reports Table
+# 4. Create Garbage Reports Table
 # --------------------------------
 
 def create_reports_table():
@@ -82,7 +98,7 @@ def create_reports_table():
 
 
 # --------------------------------
-# 4. Citizen Registration API
+# 5. Citizen Registration API
 # --------------------------------
 
 @app.route("/register", methods=["POST"])
@@ -152,7 +168,7 @@ def register():
 
 
 # --------------------------------
-# 5. Citizen Login API
+# 6. Citizen Login API
 # --------------------------------
 
 @app.route("/login", methods=["POST"])
@@ -216,12 +232,180 @@ def login():
 
 
 # --------------------------------
-# 6. Run Application
+# 7. Submit Garbage Report API
+# --------------------------------
+
+@app.route("/reports", methods=["POST"])
+def submit_report():
+
+    citizen_id = request.form.get("citizen_id")
+    location = request.form.get("location")
+    description = request.form.get("description")
+    image = request.files.get("image")
+
+    if not all([citizen_id, location, description, image]):
+        return jsonify({
+            "message": "Please fill all fields and upload an image!"
+        }), 400
+
+    if not image.filename:
+        return jsonify({
+            "message": "Please select an image!"
+        }), 400
+
+    if not image.mimetype or not image.mimetype.startswith("image/"):
+        return jsonify({
+            "message": "Please upload a valid image!"
+        }), 400
+
+    allowed_extensions = {"png", "jpg", "jpeg", "webp"}
+
+    original_filename = secure_filename(image.filename)
+
+    if "." not in original_filename:
+        return jsonify({
+            "message": "Invalid image filename!"
+        }), 400
+
+    extension = original_filename.rsplit(".", 1)[1].lower()
+
+    if extension not in allowed_extensions:
+        return jsonify({
+            "message": "Only PNG, JPG, JPEG and WEBP images are allowed!"
+        }), 400
+
+    filename = str(uuid.uuid4()) + "." + extension
+
+    image_path = os.path.join(
+        app.config["UPLOAD_FOLDER"],
+        filename
+    )
+
+    conn = None
+    cursor = None
+
+    try:
+
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            "SELECT id FROM citizens WHERE id = %s",
+            (citizen_id,)
+        )
+
+        citizen = cursor.fetchone()
+
+        if not citizen:
+
+            return jsonify({
+                "message": "Citizen not found!"
+            }), 404
+
+        image.save(image_path)
+
+        cursor.execute("""
+            INSERT INTO reports
+            (citizen_id, image_path, location, description)
+            VALUES (%s, %s, %s, %s)
+        """, (citizen_id, image_path, location, description))
+
+        conn.commit()
+
+        return jsonify({
+            "message": "Garbage report submitted successfully!"
+        }), 201
+
+    except mysql.connector.Error as error:
+
+        if conn:
+            conn.rollback()
+
+        if os.path.exists(image_path):
+            os.remove(image_path)
+
+        print("MySQL Error:", error)
+
+        return jsonify({
+            "message": "Failed to save report!"
+        }), 500
+
+    except OSError as error:
+
+        if conn:
+            conn.rollback()
+
+        print("Image Error:", error)
+
+        return jsonify({
+            "message": "Unable to save image!"
+        }), 500
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if conn and conn.is_connected():
+            conn.close()
+
+
+# --------------------------------
+# 8. Dashboard Report Statistics API
+# --------------------------------
+
+@app.route("/report-stats", methods=["GET"])
+def report_stats():
+
+    conn = None
+    cursor = None
+
+    try:
+
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) AS pending,
+                SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved
+            FROM reports
+        """)
+
+        result = cursor.fetchone()
+
+        return jsonify({
+            "total": result["total"],
+            "pending": result["pending"] or 0,
+            "resolved": result["resolved"] or 0
+        })
+
+    except mysql.connector.Error as error:
+
+        print("Report Statistics Error:", error)
+
+        return jsonify({
+            "message": "Unable to fetch report statistics!"
+        }), 500
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if conn and conn.is_connected():
+            conn.close()
+
+
+# --------------------------------
+# 9. Run Application
 # --------------------------------
 
 if __name__ == "__main__":
 
     create_table()
+
     create_reports_table()
 
     app.run(debug=True, port=5000, use_reloader=False)

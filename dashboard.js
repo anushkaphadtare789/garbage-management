@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
+
 // Logout functionality
 
 document.getElementById("logoutBtn").addEventListener("click", function() {
@@ -30,3 +31,26 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
     window.location.href = "login.html";
 
 });
+
+
+//dashboard logic
+async function loadReportStats() {
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/report-stats");
+
+        const result = await response.json();
+
+        document.getElementById("totalReports").innerText = result.total;
+
+        document.getElementById("pendingReports").innerText = result.pending;
+
+        document.getElementById("resolvedReports").innerText = result.resolved;
+
+    }
+    catch (error) {
+        console.log("Error loading report statistics:", error);
+    }
+}
+
+loadReportStats();
